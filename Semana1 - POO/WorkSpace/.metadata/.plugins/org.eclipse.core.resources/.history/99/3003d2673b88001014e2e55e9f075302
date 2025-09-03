@@ -1,0 +1,136 @@
+package com.mx.Autobuses;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Implementacion imp = new Implementacion();
+
+        // 🚍 Datos iniciales
+        imp.guardar(new Autobus("Volvo", "9700", 45, "Blanco"));
+        imp.guardar(new Autobus("Mercedes-Benz", "Toreo", 50, "Azul"));
+        imp.guardar(new Autobus("Scania", "Irizar", 40, "Rojo"));
+        imp.guardar(new Autobus("Volkswagen", "Comil", 42, "Gris"));
+        imp.guardar(new Autobus("International", "Durastar", 38, "Negro"));
+
+        int opcion;
+        do {
+            System.out.println("\n======= MENÚ AUTOBUSES =======");
+            System.out.println("1. Alta");
+            System.out.println("2. Mostrar");
+            System.out.println("3. Editar");
+            System.out.println("4. Eliminar por atributo");
+            System.out.println("5. Buscar por atributo");
+            System.out.println("6. Contar");
+            System.out.println("0. Salir");
+            System.out.print("Elige una opción: ");
+            opcion = sc.nextInt();
+            sc.nextLine(); // limpiar buffer
+
+            switch (opcion) {
+                case 1: // ALTA
+                    System.out.println("=== Alta de Autobús ===");
+                    System.out.print("Marca: ");
+                    String marca = sc.nextLine();
+                    System.out.print("Modelo: ");
+                    String modelo = sc.nextLine();
+                    System.out.print("Capacidad de pasajeros: ");
+                    int capacidad = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Color: ");
+                    String color = sc.nextLine();
+
+                    // Validar duplicados (marca + modelo)
+                    boolean existe = false;
+                    for (Autobus a : imp.lista) {
+                        if (a.getMarca().equalsIgnoreCase(marca) &&
+                            a.getModelo().equalsIgnoreCase(modelo)) {
+                            existe = true;
+                            break;
+                        }
+                    }
+                    if (existe) {
+                        System.out.println("⚠️ Ese autobús ya existe (marca + modelo).");
+                    } else {
+                        imp.guardar(new Autobus(marca, modelo, capacidad, color));
+                        System.out.println("✅ Autobús agregado correctamente.");
+                    }
+                    break;
+
+                case 2: // MOSTRAR
+                    System.out.println("=== Lista de Autobuses ===");
+                    imp.mostrar();
+                    break;
+
+                case 3: // EDITAR
+                    System.out.println("=== Editar Autobús ===");
+                    System.out.print("Ingresa índice a editar (0 - " + (imp.lista.size() - 1) + "): ");
+                    int idx = sc.nextInt();
+                    sc.nextLine();
+                    if (idx >= 0 && idx < imp.lista.size()) {
+                        System.out.print("Nueva Marca: ");
+                        marca = sc.nextLine();
+                        System.out.print("Nuevo Modelo: ");
+                        modelo = sc.nextLine();
+                        System.out.print("Nueva Capacidad: ");
+                        capacidad = sc.nextInt();
+                        sc.nextLine();
+                        System.out.print("Nuevo Color: ");
+                        color = sc.nextLine();
+
+                        imp.editar(idx, new Autobus(marca, modelo, capacidad, color));
+                        System.out.println("✅ Autobús editado.");
+                    } else {
+                        System.out.println("⚠️ No existe ese índice.");
+                    }
+                    break;
+
+                case 4: // ELIMINAR POR ATRIBUTO
+                    System.out.println("=== Eliminar por Marca ===");
+                    System.out.print("Ingresa la marca: ");
+                    marca = sc.nextLine();
+                    boolean eliminado = false;
+                    for (int i = 0; i < imp.lista.size(); i++) {
+                        if (imp.lista.get(i).getMarca().equalsIgnoreCase(marca)) {
+                            imp.eliminar(i);
+                            eliminado = true;
+                            System.out.println("✅ Autobús eliminado.");
+                            break;
+                        }
+                    }
+                    if (!eliminado) {
+                        System.out.println("⚠️ No se encontró un autobús con esa marca.");
+                    }
+                    break;
+
+                case 5: // BUSCAR POR ATRIBUTO
+                    System.out.println("=== Buscar por Modelo ===");
+                    System.out.print("Ingresa el modelo: ");
+                    modelo = sc.nextLine();
+                    boolean encontrado = false;
+                    for (Autobus a : imp.lista) {
+                        if (a.getModelo().equalsIgnoreCase(modelo)) {
+                            System.out.println("✅ Encontrado: " + a);
+                            encontrado = true;
+                        }
+                    }
+                    if (!encontrado) {
+                        System.out.println("⚠️ No se encontró autobús con ese modelo.");
+                    }
+                    break;
+
+                case 6: // CONTAR
+                    imp.contar();
+                    break;
+
+                case 0:
+                    System.out.println("👋 Saliendo del sistema...");
+                    break;
+
+                default:
+                    System.out.println("⚠️ Opción inválida, intenta de nuevo.");
+            }
+        } while (opcion != 0);
+    }
+}

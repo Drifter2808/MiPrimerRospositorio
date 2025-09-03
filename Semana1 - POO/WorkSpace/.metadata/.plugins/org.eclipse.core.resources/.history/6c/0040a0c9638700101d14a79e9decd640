@@ -1,0 +1,46 @@
+package com.mx.Celular;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+	public static void main(String[] args) {
+		Celular cel = new Celular("Samsung ", " S21", 2021, 8999);
+		Celular ce2 = new Celular("Motorola ", " Edge", 2023, 6574);
+		Celular ce3 = new Celular("LG ", " G ", 2019, 4000);
+		Celular ce4 = new Celular("Honor ", " x6s ", 2022, 9870);
+		Celular ce5 = new Celular("Infinix ", " note ", 2024, 3800);
+		Celular ce6 = new Celular("Poco ", " lite ", 2021, 5700);
+		
+		List<Celular> lista = new ArrayList<Celular>();
+		
+		lista.add(cel);
+		lista.add(ce2);
+		lista.add(ce3);
+		
+		System.out.println(lista);
+		
+		Celular celu = null;
+		
+		celu = lista.get(0);
+		System.out.println(celu);
+		
+		celu = lista.get(3);
+		celu.setMarca("Honor");
+		celu.setModelo("T3");
+		System.out.println(celu);
+		
+		lista.remove(0);
+		System.out.println("Lista actualizada\n"+ lista);
+		
+		System.out.println("Existen: " + lista.size() + " celulares");
+		
+		lista.clear();
+		
+		if(lista.isEmpty()) {
+			System.out.println("Lista esta vacia");
+		}else {
+			System.out.println("Esta es la lista\n" + lista);
+		}
+	}
+}

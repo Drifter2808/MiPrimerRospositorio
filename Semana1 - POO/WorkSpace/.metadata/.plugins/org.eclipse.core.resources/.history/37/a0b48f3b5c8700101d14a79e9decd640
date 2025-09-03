@@ -1,0 +1,9 @@
+package com.mx.Persona;
+
+public class Principal {
+	//metodos que hacen que compile el programa
+	public static void main(String[] args ) {
+		//instanciar los objetos(crear el objeto con los metodos delcarados en mi clase Persona
+		
+	}
+}

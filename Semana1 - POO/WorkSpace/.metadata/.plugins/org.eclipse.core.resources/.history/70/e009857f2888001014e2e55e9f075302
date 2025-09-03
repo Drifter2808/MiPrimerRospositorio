@@ -1,0 +1,45 @@
+package com.mx.Celular;
+
+public class Principal {
+
+	public static void main(String[] args) {
+		//Instanciar
+		
+		
+		Celular cel2 = new Celular("Infinix","Note35","Negro",631330890,"Mediatek",4050);
+		Celular cel = new Celular("Huawei", "P40", "GRIS", 52144561, "octacore", 2300);
+		Celular cel1 = new Celular("Xiaomi", "Redmi Note 14", "Blanco", 5623124, "Snapdragon", 7500);
+		Celular cell3 = new Celular("Xiaomi", "Redmi Note 11", "gris", 557894321, "octacore", 7200);
+		Celular cel5 = new Celular("Motorola","Motog8s","Blanco",27189209,"Octacore",4323);
+		
+		Celular celu = null;
+		
+		Implementacion imp = new Implementacion();
+		
+		imp.guardar(cel);
+		imp.guardar(cel1);
+		imp.guardar(cel2);
+		imp.guardar(cell3);
+		imp.guardar(cel5);
+		
+		imp.mostrar();//mostrar
+		
+		//buscar
+		celu = imp.buscar(0);
+		System.out.println(celu);
+		
+		//eliminar
+		celu = imp.buscar(1);
+		celu.setColor("Amazul");
+		imp.editar(1, celu);
+		imp.mostrar();
+		
+		imp.eliminar(0);
+		imp.mostrar();
+		
+		//metodo personalizado
+		imp.contar();
+		
+	}
+
+}
