@@ -1,0 +1,12 @@
+.vscode/
+.idea/
+.metadata/
+*.exe
+*.class
+*.test
+bin/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
