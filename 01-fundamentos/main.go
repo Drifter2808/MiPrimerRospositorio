@@ -2,6 +2,19 @@ package main
 
 import "fmt"
 
+func calcularQuincena(sueldo float32) float32 {
+	return sueldo / 2
+}
+func calcularSueldoAnual(sueldo float32) float32 {
+	return sueldo * 12
+}
+func calcularAumento(sueldo float32) float32 {
+	return sueldo * 1.10
+}
+func calcularNuevoSueldo(sueldo float32) float32 {
+	return (sueldo * 1.10)
+}
+
 func main() {
 
 	//declaracion de variables explicita:
@@ -23,4 +36,14 @@ func main() {
 	fmt.Println("Ubicacion:", ubicacion)
 	fmt.Println("Modalidad:", modalidad)
 	fmt.Println("Activo:", activo)
+
+	quincena := calcularQuincena(sueldo)
+	anual := calcularSueldoAnual(sueldo)
+	aumento := calcularAumento(sueldo)
+	nuevoSueldo := calcularNuevoSueldo(sueldo)
+
+	fmt.Println("Sueldo Quincenal: ", quincena)
+	fmt.Println("Sueldo Anual: ", anual)
+	fmt.Println("Sueldo con aumento del 10%: ", aumento)
+	fmt.Println("Nuevo Sueldo: ", nuevoSueldo)
 }
